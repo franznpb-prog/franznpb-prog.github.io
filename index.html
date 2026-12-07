@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Franz Nelle P. Buduan, REE, RME | Electrical Engineer, Philippines</title>
-  <meta name="description" content="Franz Nelle P. Buduan is a Registered Electrical Engineer and Registered Master Electrician in Makati City, Philippines, specializing in building electrical design, load calculations, solar PV systems and industrial electrical maintenance.">
+  <meta name="description" content="Franz Nelle P. Buduan, REE, RME: Registered Electrical Engineer in Makati City, Philippines. Building electrical design, load calculations and solar PV.">
   <meta name="keywords" content="Franz Nelle Buduan, Franz Buduan, Registered Electrical Engineer, REE Philippines, RME, electrical design engineer Makati, solar PV designer Philippines, AutoCAD electrical, load calculations">
   <meta name="author" content="Franz Nelle P. Buduan">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://franznpb-prog.github.io/">
-  <meta name="theme-color" content="#0a0a0a">
+  <meta name="theme-color" content="#07070a">
 
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Franz Nelle P. Buduan, REE, RME | Electrical Engineer">
@@ -21,8 +21,8 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css?v=3">
 
   <script type="application/ld+json">
   {
@@ -48,178 +48,222 @@
 </head>
 <body>
 
+<!-- Animated circuit background. assets/js/main.js draws the traces. -->
+<svg id="circuit" aria-hidden="true"></svg>
+<div class="vignette" aria-hidden="true"></div>
+
 <header class="topbar">
   <nav class="nav">
-    <a href="#top" class="brand" aria-label="Home">F<span>·</span>B</a>
+    <a href="#top" class="brand" aria-label="Home"><span class="bolt">⚡</span>FNB</a>
     <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
     <ul class="nav-links">
       <li><a href="#about">About</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#certifications">Certifications</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
     </ul>
   </nav>
+  <div class="scroll-meter" aria-hidden="true"><span></span></div>
 </header>
 
 <main id="top">
 
   <!-- HERO -->
   <section class="hero">
-    <div class="avatar">
-      <!-- To use your photo: save it as assets/photo.jpg and replace <span>FB</span> with
-           <img src="assets/photo.jpg" alt="Franz Nelle P. Buduan"> -->
-      <span aria-hidden="true">FB</span>
+    <div class="hero-text">
+      <p class="mono label">// Registered Electrical Engineer · Philippines</p>
+      <h1>Franz Nelle P.&nbsp;Buduan</h1>
+      <p class="creds mono">REE <i></i> RME <i></i> SO2</p>
+      <p class="typing">
+        <span class="sr-only">Electrical Engineer, Solar PV Designer, Load Calculations, Industrial Systems</span>
+        <span aria-hidden="true"><span class="prompt mono">&gt;</span> <span id="typed">Electrical Engineer</span><span class="caret"></span></span>
+      </p>
+      <p class="tagline">Building electrical design, load calculations, solar PV and industrial electrical systems, from Makati City, Metro Manila.</p>
+      <div class="cta">
+        <a class="btn gold" href="assets/Franz_Buduan_Resume.pdf" download>Download Resume</a>
+        <a class="btn glass-btn" href="#contact">Contact Me</a>
+      </div>
+      <ul class="socials" aria-label="Social links">
+        <li><a href="https://www.linkedin.com/in/franz-nelle-buduan-3a2944363/" target="_blank" rel="noopener me">LinkedIn ↗</a></li>
+        <li><a href="https://github.com/franznpb-prog" target="_blank" rel="noopener me">GitHub ↗</a></li>
+        <li><a href="https://www.blogger.com/profile/12077981391700752388" target="_blank" rel="noopener me">Blogger ↗</a></li>
+        <!-- Add more: <li><a href="https://facebook.com/YOUR-PAGE" target="_blank" rel="noopener me">Facebook ↗</a></li> -->
+      </ul>
     </div>
-    <p class="eyebrow">Registered Electrical Engineer</p>
-    <h1>Franz Nelle P. Buduan</h1>
-    <p class="creds">REE &nbsp;·&nbsp; RME &nbsp;·&nbsp; SO2</p>
-    <hr class="rule">
-    <p class="tagline">Building electrical design, load calculations, solar PV and industrial electrical systems.</p>
-    <p class="location">Makati City, Metro Manila, Philippines</p>
-    <div class="cta">
-      <a class="btn gold" href="assets/Franz_Buduan_Resume.pdf" download>Download Resume</a>
-      <a class="btn line" href="#contact">Contact Me</a>
-    </div>
-    <ul class="socials" aria-label="Social links">
-      <li><a href="https://www.linkedin.com/in/franz-nelle-buduan-3a2944363/" target="_blank" rel="noopener me">LinkedIn</a></li>
-      <li><a href="https://github.com/franznpb-prog" target="_blank" rel="noopener me">GitHub</a></li>
-      <li><a href="https://www.blogger.com/profile/12077981391700752388" target="_blank" rel="noopener me">Blogger</a></li>
-      <!-- Add more: <li><a href="https://facebook.com/YOUR-PAGE" target="_blank" rel="noopener me">Facebook</a></li> -->
-    </ul>
-  </section>
 
-  <!-- ABOUT -->
-  <section id="about" class="section">
-    <h2><span class="num">About</span>Engineer, designer, problem solver</h2>
-    <p>I'm a Registered Electrical Engineer, Registered Master Electrician and Safety Officer II with about 1.5 years of experience in building electrical design, solar PV design, and hands-on electrical maintenance.</p>
-    <p>Today I'm the primary electrical engineer at a real estate developer, turning load, cable, breaker, voltage drop and short-circuit calculations into complete AutoCAD design packages. Before that I spent 10 months maintaining switchboards, generators, motors and PLCs on an international crude oil tanker.</p>
-    <p class="open-to">Open to electrical design, MEP consultancy, solar PV, and industrial or automation engineering roles.</p>
-  </section>
-
-  <!-- EXPERIENCE -->
-  <section id="experience" class="section">
-    <h2><span class="num">Experience</span>Where I've worked</h2>
-    <div class="jobs">
-      <article class="job">
-        <p class="when">Aug 2026 – Present</p>
-        <h3>Electrical Engineer</h3>
-        <p class="org">Horizons Edge Developments, Makati City</p>
-        <ul>
-          <li>Load calculations: demand load, cable, breaker, voltage drop, short-circuit, transformer and generator sizing.</li>
-          <li>AutoCAD layouts, riser diagrams, SLDs, panel schedules and grounding drawings.</li>
-          <li>Electrical specifications, supplier evaluation, BOMs and cost estimates.</li>
-          <li>Excel/VBA tools that automate calculations and reporting.</li>
-        </ul>
-      </article>
-      <article class="job">
-        <p class="when">May 2026 – Aug 2026</p>
-        <h3>Freelance Solar PV Designer</h3>
-        <p class="org">Self-employed</p>
-        <ul>
-          <li>Designed client solar PV systems in OpenSolar: sizing, array layout and equipment selection.</li>
-          <li>Completed Revit MEP (BIM) training, converting 2D MEP drawings into coordinated 3D models.</li>
-        </ul>
-      </article>
-      <article class="job">
-        <p class="when">Jul 2025 – May 2026</p>
-        <h3>Electrical Engineer Cadet</h3>
-        <p class="org">Thenamaris Philippines, Inc. · Crude oil tanker</p>
-        <ul>
-          <li>Maintained switchboards, breakers, motors, starters, PLCs, sensors and alarm systems.</li>
-          <li>Assisted in overhauling 3 main diesel generators, including megger, synchronization and load-sharing tests.</li>
-          <li>Worked under permit-to-work, LOTO and IEC 60079 hazardous-area rules.</li>
-        </ul>
-      </article>
-      <article class="job">
-        <p class="when">2024</p>
-        <h3>BS Electrical Engineering</h3>
-        <p class="org">PHINMA–University of Pangasinan · Dagupan City</p>
-        <ul>
-          <li>Major in Advanced Power Systems Analysis and Design.</li>
-          <li>Best in Thesis: Hybrid Hydro Wheel and Solar PV System for aquaculture.</li>
-        </ul>
-      </article>
+    <!-- "Power core": gauge ring around the monogram -->
+    <div class="core" aria-hidden="true">
+      <svg viewBox="0 0 300 300">
+        <defs>
+          <linearGradient id="arcGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f3d58f"/><stop offset="1" stop-color="#9c7a35"/>
+          </linearGradient>
+        </defs>
+        <g class="ticks"></g>
+        <circle class="ring-base" cx="150" cy="150" r="112"/>
+        <circle class="ring-arc" cx="150" cy="150" r="112" pathLength="100"/>
+        <circle class="ring-inner" cx="150" cy="150" r="88"/>
+        <g class="orbit"><circle cx="150" cy="38" r="4"/></g>
+      </svg>
+      <div class="monogram">
+        <!-- To use your photo: save it as assets/photo.jpg and replace <span>FB</span> with
+             <img src="assets/photo.jpg" alt="Franz Nelle P. Buduan"> -->
+        <span>FB</span>
+      </div>
+      <p class="core-read mono"><b>230V</b> · 60Hz · ONLINE</p>
     </div>
   </section>
 
-  <!-- SKILLS -->
-  <section id="skills" class="section">
-    <h2><span class="num">Skills</span>What I bring</h2>
-    <div class="skills">
-      <div>
-        <h3>Design &amp; Calculations</h3>
-        <p>Power and lighting layouts, SLDs, riser diagrams, panel schedules, grounding, load and demand, cable and breaker sizing, voltage drop, short-circuit, lighting (lux).</p>
-      </div>
-      <div>
-        <h3>Solar PV</h3>
-        <p>PV, inverter and battery sizing, load profiling, payback analysis, OpenSolar, Huawei FusionSolar.</p>
-      </div>
-      <div>
-        <h3>Industrial &amp; Controls</h3>
-        <p>PLC troubleshooting, sensors and alarms, motors and starters, generators, switchboards, megger testing.</p>
-      </div>
-      <div>
-        <h3>Software</h3>
-        <p>AutoCAD, Revit MEP, DIALux evo, ETAP, SketchUp, Excel (Power Query, Power Pivot, VBA).</p>
-      </div>
-    </div>
+  <!-- COUNTERS -->
+  <section class="counters" aria-label="Highlights">
+    <div class="glass stat"><strong class="count" data-to="1.5" data-dec="1">1.5</strong><span>Years of experience</span></div>
+    <div class="glass stat"><strong class="count" data-to="10">10</strong><span>Months offshore on a tanker</span></div>
+    <div class="glass stat"><strong class="count" data-to="3">3</strong><span>Diesel generators overhauled</span></div>
+    <div class="glass stat"><strong class="count" data-to="5">5</strong><span>Licenses &amp; certifications</span></div>
   </section>
 
-  <!-- CERTIFICATIONS -->
-  <section id="certifications" class="section">
-    <h2><span class="num">Certifications</span>Licenses &amp; training</h2>
-    <ul class="certs">
-      <li><strong>Registered Electrical Engineer (REE)</strong><span>PRC, Philippines</span></li>
-      <li><strong>Registered Master Electrician (RME)</strong><span>PRC, Philippines</span></li>
-      <li><strong>Safety Officer II (SO2)</strong><span>COSH 40 hours, TESDA</span></li>
-      <li><strong>Huawei FusionSolar Certified Installer Engineer</strong><span>Huawei WSI · 2026</span></li>
-      <li><strong>Electrical Installation and Maintenance NC II</strong><span>TESDA · 2023</span></li>
-      <li><strong>Revit MEP, DIALux evo, Electrical Schematics, Excel VBA</strong><span>Udemy · 2026</span></li>
-    </ul>
-  </section>
+  <!-- Sections run along a vertical "power bus" that fills as you scroll -->
+  <div class="bus-wrap">
+    <div class="bus" aria-hidden="true"><span class="bus-fill"></span></div>
 
-  <!-- RESUME -->
-  <section id="resume" class="section resume">
-    <h2 class="center">Full resume</h2>
-    <p>Everything in one page, ready to forward.</p>
-    <a class="btn gold" href="assets/Franz_Buduan_Resume.pdf" download>Download PDF</a>
-  </section>
+    <section id="about" class="section">
+      <h2><span class="node"></span><span class="mono kicker">01 / About</span>Engineer, designer, problem solver</h2>
+      <div class="glass panel reveal">
+        <p>I'm a Registered Electrical Engineer, Registered Master Electrician and Safety Officer II with about 1.5 years of experience in building electrical design, solar PV design, and hands-on electrical maintenance.</p>
+        <p>Today I'm the primary electrical engineer at a real estate developer, turning load, cable, breaker, voltage drop and short-circuit calculations into complete AutoCAD design packages. Before that I spent 10 months maintaining switchboards, generators, motors and PLCs on an international crude oil tanker.</p>
+        <p class="open-to"><span class="dot"></span>Open to electrical design, MEP consultancy, solar PV, and industrial or automation engineering roles.</p>
+      </div>
+    </section>
 
-  <!-- CONTACT -->
-  <section id="contact" class="section">
-    <h2><span class="num">Contact</span>Let's work together</h2>
-    <p>Hiring, a project, or a question about electrical or solar design? Send me a message.</p>
-    <!-- Free form service (FormSubmit). The first message triggers a one-time confirmation email. -->
-    <form class="contact-form" action="https://formsubmit.co/buduanfnp@gmail.com" method="POST">
-      <input type="hidden" name="_subject" value="New message from your website">
-      <input type="hidden" name="_template" value="table">
-      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-      <label>Name<input type="text" name="name" required autocomplete="name"></label>
-      <label>Email<input type="email" name="email" required autocomplete="email"></label>
-      <label>Message<textarea name="message" rows="4" required></textarea></label>
-      <button class="btn gold" type="submit">Send Message</button>
-    </form>
-    <p class="direct">Or email <a href="mailto:buduanfnp@gmail.com">buduanfnp@gmail.com</a></p>
-  </section>
+    <section id="experience" class="section">
+      <h2><span class="node"></span><span class="mono kicker">02 / Experience</span>Where I've worked</h2>
+      <div class="jobs">
+        <article class="glass job reveal">
+          <p class="when mono">Aug 2026 — Present</p>
+          <h3>Electrical Engineer</h3>
+          <p class="org">Horizons Edge Developments · Makati City</p>
+          <ul>
+            <li>Load calculations: demand load, cable, breaker, voltage drop, short-circuit, transformer and generator sizing.</li>
+            <li>AutoCAD layouts, riser diagrams, SLDs, panel schedules and grounding drawings.</li>
+            <li>Electrical specifications, supplier evaluation, BOMs and cost estimates.</li>
+            <li>Excel/VBA tools that automate calculations and reporting.</li>
+          </ul>
+        </article>
+        <article class="glass job reveal">
+          <p class="when mono">May 2026 — Aug 2026</p>
+          <h3>Freelance Solar PV Designer</h3>
+          <p class="org">Self-employed</p>
+          <ul>
+            <li>Designed client solar PV systems in OpenSolar: sizing, array layout and equipment selection.</li>
+            <li>Completed Revit MEP (BIM) training, converting 2D MEP drawings into coordinated 3D models.</li>
+          </ul>
+        </article>
+        <article class="glass job reveal">
+          <p class="when mono">Jul 2025 — May 2026</p>
+          <h3>Electrical Engineer Cadet</h3>
+          <p class="org">Thenamaris Philippines, Inc. · Crude oil tanker</p>
+          <ul>
+            <li>Maintained switchboards, breakers, motors, starters, PLCs, sensors and alarm systems.</li>
+            <li>Assisted in overhauling 3 main diesel generators, including megger, synchronization and load-sharing tests.</li>
+            <li>Worked under permit-to-work, LOTO and IEC 60079 hazardous-area rules.</li>
+          </ul>
+        </article>
+        <article class="glass job reveal">
+          <p class="when mono">Apr 2023 — May 2023</p>
+          <h3>Engineering OJT Trainee</h3>
+          <p class="org">City Engineering Office · Dagupan City, Pangasinan</p>
+          <ul>
+            <li>Created and revised electrical and engineering drawings in AutoCAD and SketchUp.</li>
+            <li>Conducted site inspections and recorded measurements to support design accuracy.</li>
+          </ul>
+        </article>
+        <article class="glass job reveal">
+          <p class="when mono">2024</p>
+          <h3>BS Electrical Engineering</h3>
+          <p class="org">PHINMA–University of Pangasinan · Dagupan City</p>
+          <ul>
+            <li>Major in Advanced Power Systems Analysis and Design.</li>
+            <li>Best in Thesis: Hybrid Hydro Wheel and Solar PV System for aquaculture.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <h2><span class="node"></span><span class="mono kicker">03 / Skills</span>What I bring</h2>
+      <div class="grid">
+        <div class="glass card reveal">
+          <p class="mono tag">[ DESIGN ]</p>
+          <h3>Design &amp; Calculations</h3>
+          <ul class="chips"><li>Power &amp; lighting layouts</li><li>SLDs</li><li>Riser diagrams</li><li>Panel schedules</li><li>Grounding</li><li>Load &amp; demand</li><li>Cable &amp; breaker sizing</li><li>Voltage drop</li><li>Short-circuit</li><li>Lux</li></ul>
+        </div>
+        <div class="glass card reveal">
+          <p class="mono tag">[ SOLAR ]</p>
+          <h3>Solar PV</h3>
+          <ul class="chips"><li>PV sizing</li><li>Inverter &amp; battery sizing</li><li>Load profiling</li><li>Payback analysis</li><li>OpenSolar</li><li>Huawei FusionSolar</li></ul>
+        </div>
+        <div class="glass card reveal">
+          <p class="mono tag">[ INDUSTRIAL ]</p>
+          <h3>Industrial &amp; Controls</h3>
+          <ul class="chips"><li>PLC troubleshooting</li><li>Sensors &amp; alarms</li><li>Motors &amp; starters</li><li>Generators</li><li>Switchboards</li><li>Megger testing</li></ul>
+        </div>
+        <div class="glass card reveal">
+          <p class="mono tag">[ SOFTWARE ]</p>
+          <h3>Software</h3>
+          <ul class="chips"><li>AutoCAD</li><li>Revit MEP</li><li>DIALux evo</li><li>ETAP</li><li>SketchUp</li><li>Excel · Power Query · VBA</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="certifications" class="section">
+      <h2><span class="node"></span><span class="mono kicker">04 / Certifications</span>Licenses &amp; training</h2>
+      <ul class="certs">
+        <li class="glass cert reveal"><span class="badge mono">REE</span><div><strong>Registered Electrical Engineer</strong><small>PRC, Philippines</small></div></li>
+        <li class="glass cert reveal"><span class="badge mono">RME</span><div><strong>Registered Master Electrician</strong><small>PRC, Philippines</small></div></li>
+        <li class="glass cert reveal"><span class="badge mono">SO2</span><div><strong>Safety Officer II</strong><small>COSH 40 hours · TESDA · Nov 2023</small></div></li>
+        <li class="glass cert reveal"><span class="badge mono">PV</span><div><strong>Huawei FusionSolar Certified Installer Engineer</strong><small>Huawei WSI · Oct 2026</small></div></li>
+        <li class="glass cert reveal"><span class="badge mono">NCII</span><div><strong>Electrical Installation &amp; Maintenance NC II</strong><small>TESDA · Feb 2023</small></div></li>
+        <li class="glass cert reveal"><span class="badge mono">+4</span><div><strong>Revit MEP, DIALux evo, Electrical Schematics, Excel VBA</strong><small>Udemy · Jun–Oct 2026</small></div></li>
+      </ul>
+    </section>
+
+    <section id="resume" class="section">
+      <div class="glass resume reveal">
+        <p class="mono kicker">05 / Resume</p>
+        <h2 class="plain">Full resume, one page</h2>
+        <p>Everything in one PDF, ready to forward.</p>
+        <a class="btn gold" href="assets/Franz_Buduan_Resume.pdf" download>Download PDF</a>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <h2><span class="node"></span><span class="mono kicker">06 / Contact</span>Let's work together</h2>
+      <div class="glass panel reveal">
+        <p>Hiring, a project, or a question about electrical or solar design? Send me a message.</p>
+        <!-- Free form service (FormSubmit). The first message triggers a one-time confirmation email. -->
+        <form class="contact-form" action="https://formsubmit.co/buduanfnp@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New message from your website">
+          <input type="hidden" name="_template" value="table">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+          <label><span class="mono">Name</span><input type="text" name="name" required autocomplete="name"></label>
+          <label><span class="mono">Email</span><input type="email" name="email" required autocomplete="email"></label>
+          <label><span class="mono">Message</span><textarea name="message" rows="4" required></textarea></label>
+          <button class="btn gold" type="submit">Send Message</button>
+        </form>
+        <p class="direct">Or email <a href="mailto:buduanfnp@gmail.com">buduanfnp@gmail.com</a></p>
+      </div>
+    </section>
+  </div>
 
 </main>
 
 <footer class="footer">
-  <p>© <span id="yr">2026</span> Franz Nelle P. Buduan</p>
+  <p class="mono">© <span id="yr">2026</span> Franz Nelle P. Buduan · System online</p>
 </footer>
 
-<script>
-{
-  const btn = document.querySelector('.menu-btn');
-  const links = document.querySelector('.nav-links');
-  btn.addEventListener('click', () => {
-    const open = links.classList.toggle('open');
-    btn.setAttribute('aria-expanded', open);
-  });
-  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
-  document.getElementById('yr').textContent = new Date().getFullYear();
-}
-</script>
+<script src="assets/js/gsap.min.js" defer></script>
+<script src="assets/js/ScrollTrigger.min.js" defer></script>
+<script src="assets/js/main.js?v=3" defer></script>
 </body>
 </html>
