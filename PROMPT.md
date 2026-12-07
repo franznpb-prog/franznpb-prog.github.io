@@ -16,10 +16,11 @@ THE SITE
 - Plain HTML + CSS, no frameworks, no build step: index.html, style.css, assets/ folder,
   sitemap.xml, robots.txt
 - One scrolling page, mobile-first (most visitors open it from a QR code or NFC tap on a phone)
-- Sections, in order: Hero (name, title, Download Resume button, social icons), Highlights,
-  About, Work Experience + Education, Projects, Skills, Licenses & Certifications + Training,
-  Resume download, Blog (expandable posts), Contact (FormSubmit form + email), Footer
-- Style: dark navy background with amber (#ffb020) accent, clean and professional
+- Sections, in order: Hero (name, title, Download Resume button, social links), About,
+  Experience (degree as last entry), Skills, Certifications, Resume download,
+  Contact (FormSubmit form + email), Footer
+- Style: black (#0A0A0A) with Pantone 7407 C gold (#CBA052), clean minimal, thin gold lines,
+  Playfair Display headings + Inter body text
 - SEO already in place: title, meta description, Open Graph tags, canonical URL,
   JSON-LD Person schema (with a "sameAs" list of my profile links), sitemap.xml, robots.txt
 
@@ -27,7 +28,6 @@ WHAT I WANT THIS TIME
 [Describe the change, for example:
  - "Update my experience: I started a new job as ___ at ___ in ___ (month year). Here's what I do: ___"
  - "Add these social links: LinkedIn ___, Facebook ___, Instagram ___, TikTok ___"
- - "Add a blog post about ___"
  - "Add a new certification: ___, issued by ___, ___ (month year)"
  - "Add my photo" (attach it)
  - "Replace the resume PDF with the attached one"]
@@ -43,6 +43,5 @@ RULES
 
 ## Quick prompts for small changes
 
-- "Here is my index.html. Add this blog post to the Blog section as the first post, dated [month year]: [paste text]."
-- "Here is my index.html. Replace the # in the social icons with these links and add them to the JSON-LD sameAs list: [links]."
+- "Here is my index.html. Add these social links to the hero links and add them to the JSON-LD sameAs list: [links]."
 - "Here is my index.html. Add this certification to Licenses & Certifications: [name, issuer, date]."

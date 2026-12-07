@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://franznpb-prog.github.io/sitemap.xml

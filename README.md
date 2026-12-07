@@ -7,14 +7,15 @@ Single scrolling page, mobile-first, no build tools. Edit the files and push; th
 
 | File | What it is |
 |---|---|
-| `index.html` | All page content (About, Experience, Projects, Skills, Certifications, Resume, Blog, Contact) |
-| `style.css` | Colors and layout. Change `--accent` at the top to change the highlight color |
+| `index.html` | All page content (About, Experience, Skills, Certifications, Resume, Contact) |
+| `style.css` | Colors and layout. Gold is `--gold` at the top (Pantone 7407 C, #CBA052) |
 | `assets/Franz_Buduan_Resume.pdf` | The downloadable resume. Replace with a newer PDF using the same file name |
 | `assets/og-image.png` | Preview image shown when the link is shared on Facebook, Messenger, LinkedIn, Viber |
 | `assets/qr-code.png` | QR code that opens the site |
 | `assets/favicon.svg` | Browser tab icon |
 | `sitemap.xml`, `robots.txt` | Help Google find the page |
 | `PROMPT.md` | Copy-paste prompt for asking Claude to update the site later |
+| `PROMPT-REDESIGN.md` | The gold-and-black redesign prompt, to recreate or adjust this look |
 
 ## 1. Publish on GitHub Pages (free)
 
@@ -38,7 +39,7 @@ The page already has: a descriptive title, meta description, social preview tags
 Things that speed it up:
 - Put the site link in your LinkedIn (Contact info → Website), Facebook bio, Instagram bio, GitHub profile, and email signature. Each link from a profile Google already knows helps.
 - Add your profile links to the `"sameAs": []` list in `index.html` (they tell Google these accounts are the same person).
-- Add a real photo (`assets/photo.jpg`) and a new blog post now and then. Fresh content gets re-crawled.
+- Add a real photo (`assets/photo.jpg`) and update the page now and then. Fresh content gets re-crawled.
 
 ## 3. Contact form
 
