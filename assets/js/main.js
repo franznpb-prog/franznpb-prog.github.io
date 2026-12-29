@@ -2,7 +2,7 @@
    Three motion modes, chosen automatically:
    - "full"    desktop / laptop: every effect.
    - "phone"   touch screens and narrow screens: lighter circuit (fewer lines, few pulses,
-               no glow layer), shorter fade-ins, and the opening scene pans sideways.
+               no glow layer), shorter fade-ins.
    - "reduced" the visitor turned on Reduce Motion: nothing slides, draws or flows.
                Soft opacity fades stay.
    If this file, GSAP or ScrollTrigger fails to load, all content is still visible. */
@@ -161,21 +161,12 @@
   }[MODE];
 
   try {
-    // Opening scene: layers move at different speeds; on phones it pans from ship to solar roof
+    // Opening scene: layers move at different speeds
     const scene = $('.scene');
     if (scene && MODE !== 'reduced') {
       const st = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true };
       gsap.to('.l-sky', { y: 90, ease: 'none', scrollTrigger: st });
       gsap.to('.l-far', { y: 36, ease: 'none', scrollTrigger: { ...st } });
-      if (mq('(max-width: 759px)')) {
-        scene.scrollLeft = 0;
-        scene.classList.add('panned');
-        const pic = $('svg', scene);
-        gsap.to(pic, {
-          x: () => scene.clientWidth - pic.getBoundingClientRect().width, ease: 'none',
-          scrollTrigger: { trigger: scene, start: 'top 60%', end: 'bottom 25%', scrub: true, invalidateOnRefresh: true }
-        });
-      }
     }
 
     $$('.reveal').forEach(el => {
