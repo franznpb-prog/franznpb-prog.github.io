@@ -2,9 +2,9 @@
    Three motion modes, chosen automatically:
    - "full"    desktop / laptop: every effect.
    - "phone"   touch screens and narrow screens: lighter circuit (fewer lines, few pulses,
-               no glow layer), shorter fade-ins. Typing headline and counters stay.
-   - "reduced" the visitor turned on Reduce Motion: nothing slides, spins, draws or flows.
-               Typing headline, counters and soft opacity fades stay.
+               no glow layer), shorter fade-ins, and the opening scene pans sideways.
+   - "reduced" the visitor turned on Reduce Motion: nothing slides, draws or flows.
+               Soft opacity fades stay.
    If this file, GSAP or ScrollTrigger fails to load, all content is still visible. */
 (() => {
   const mq = q => window.matchMedia(q).matches;
@@ -16,7 +16,7 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const root = document.documentElement;
   root.classList.remove('no-js');
-  root.dataset.motion = MODE;
+
 
   /* ---------- Basics ---------- */
   $('#yr').textContent = new Date().getFullYear();
@@ -36,24 +36,12 @@
   document.addEventListener('visibilitychange', setPaused);
   setPaused();
 
-  /* ---------- Gauge ticks around the monogram ---------- */
-  const NS = 'http://www.w3.org/2000/svg';
-  const ticks = $('.ticks');
-  for (let i = 0; i < 60; i++) {
-    const a = (i / 60) * Math.PI * 2;
-    const major = i % 5 === 0;
-    const r1 = 124, r2 = major ? 138 : 131;
-    const l = document.createElementNS(NS, 'line');
-    l.setAttribute('x1', 150 + r1 * Math.cos(a)); l.setAttribute('y1', 150 + r1 * Math.sin(a));
-    l.setAttribute('x2', 150 + r2 * Math.cos(a)); l.setAttribute('y2', 150 + r2 * Math.sin(a));
-    if (major) l.setAttribute('class', 'major');
-    ticks.appendChild(l);
-  }
-
   /* ---------- Circuit background ---------- */
   const svg = $('#circuit');
   let traces = [];
   let lastW = 0;
+
+  const NS = 'http://www.w3.org/2000/svg';
 
   // Small seeded random so the pattern looks the same on every visit
   function rng(seed) {
@@ -149,60 +137,6 @@
     rT = setTimeout(() => { if (window.innerWidth !== lastW) buildCircuit(); }, 200);
   });
 
-  /* ---------- Typing headline (all modes: it only changes text, nothing moves) ---------- */
-  const roles = ['Electrical Engineer', 'Solar PV Designer', 'Load Calculations', 'Industrial Systems'];
-  const typed = $('#typed');
-  {
-    let r = 0, c = roles[0].length, deleting = true;
-    const step = () => {
-      if (document.hidden) { setTimeout(step, 1000); return; }
-      if (deleting) {
-        c--;
-        if (c <= 0) { deleting = false; r = (r + 1) % roles.length; }
-      } else {
-        c++;
-      }
-      typed.textContent = roles[r].slice(0, Math.max(0, c));
-      let wait = deleting ? 40 : 80;
-      if (!deleting && c >= roles[r].length) { deleting = true; wait = 1800; }
-      setTimeout(step, wait);
-    };
-    setTimeout(step, 2200);
-  }
-
-  /* ---------- Counters (all modes, no GSAP needed) ---------- */
-  // The page shows the final numbers by default; they only reset to 0 here, right before counting.
-  const counters = $$('.count');
-  if ('IntersectionObserver' in window && counters.length) {
-    const run = el => {
-      const to = parseFloat(el.dataset.to);
-      const dec = parseInt(el.dataset.dec || '0', 10);
-      const dur = MODE === 'full' ? 1800 : 1400;
-      const t0 = performance.now();
-      const tick = now => {
-        const k = Math.min(1, (now - t0) / dur);
-        const eased = 1 - Math.pow(1 - k, 3);
-        el.textContent = (to * eased).toFixed(dec);
-        if (k < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    };
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (!e.isIntersecting) return;
-        io.unobserve(e.target);
-        run(e.target);
-      });
-    }, { threshold: 0.4 });
-    counters.forEach(el => {
-      // Only reset numbers that are still below the fold, so nobody sees a 0 flash
-      if (el.getBoundingClientRect().top > window.innerHeight) {
-        el.textContent = (0).toFixed(parseInt(el.dataset.dec || '0', 10));
-      }
-      io.observe(el);
-    });
-  }
-
   /* ---------- Glass hover glow follows the pointer (mouse only) ---------- */
   if (MODE === 'full' && mq('(hover: hover)')) {
     $$('.glass').forEach(el => el.addEventListener('pointermove', e => {
@@ -212,7 +146,7 @@
     }));
   }
 
-  /* ---------- GSAP: intro, fade-ins, power bus ---------- */
+  /* ---------- GSAP: opening scene, fade-ins, power bus ---------- */
   if (!hasGsap) return;
   const { gsap, ScrollTrigger } = window;
   gsap.registerPlugin(ScrollTrigger);
@@ -221,24 +155,38 @@
 
   // Per-mode settings
   const S = {
-    full:    { lift: 32, dur: 0.85, heroLift: 24, heroDur: 0.9, coreScale: 0.88, arc: true,  bus: true },
-    phone:   { lift: 14, dur: 0.5,  heroLift: 12, heroDur: 0.6, coreScale: 1,    arc: true,  bus: true },
-    reduced: { lift: 0,  dur: 0.4,  heroLift: 0,  heroDur: 0.5, coreScale: 1,    arc: false, bus: false }
+    full:    { lift: 32, dur: 0.85, bus: true },
+    phone:   { lift: 14, dur: 0.5,  bus: true },
+    reduced: { lift: 0,  dur: 0.4,  bus: false }
   }[MODE];
 
   try {
-    gsap.from('.hero-text > *', { y: S.heroLift, opacity: 0, duration: S.heroDur, ease: 'power3.out', stagger: MODE === 'full' ? 0.08 : 0.05 });
-    gsap.from('.core', { scale: S.coreScale, opacity: 0, duration: S.heroDur + 0.3, ease: 'power3.out', delay: 0.15 });
-    if (S.arc) gsap.fromTo('.ring-arc', { strokeDashoffset: 100 }, { strokeDashoffset: 18, duration: MODE === 'full' ? 2.2 : 1.4, ease: 'power2.inOut', delay: 0.3 });
+    // Opening scene: layers move at different speeds; on phones it pans from ship to solar roof
+    const scene = $('.scene');
+    if (scene && MODE !== 'reduced') {
+      const st = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true };
+      gsap.to('.l-sky', { y: 90, ease: 'none', scrollTrigger: st });
+      gsap.to('.l-far', { y: 36, ease: 'none', scrollTrigger: { ...st } });
+      if (mq('(max-width: 759px)')) {
+        scene.scrollLeft = 0;
+        scene.classList.add('panned');
+        const pic = $('svg', scene);
+        gsap.to(pic, {
+          x: () => scene.clientWidth - pic.getBoundingClientRect().width, ease: 'none',
+          scrollTrigger: { trigger: scene, start: 'top 60%', end: 'bottom 25%', scrub: true, invalidateOnRefresh: true }
+        });
+      }
+    }
 
     $$('.reveal').forEach(el => {
+      if (el.getBoundingClientRect().top < window.innerHeight) return; // already on screen: never hide it
       gsap.from(el, {
         y: S.lift, opacity: 0, duration: S.dur, ease: 'power2.out',
         scrollTrigger: { trigger: el, start: 'top 92%', once: true }
       });
     });
 
-    if (S.bus) {
+    if (S.bus && $('.bus-wrap')) {
       gsap.fromTo('.bus-fill', { scaleY: 0 }, {
         scaleY: 1, ease: 'none',
         scrollTrigger: { trigger: '.bus-wrap', start: 'top 70%', end: 'bottom 70%', scrub: MODE === 'full' ? 0.4 : true }
@@ -257,8 +205,9 @@
     window.addEventListener('load', () => ScrollTrigger.refresh());
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
   } catch (err) {
-    // Something went wrong: show everything rather than leave anything hidden
-    gsap.set('.hero-text > *, .core, .reveal', { clearProps: 'all' });
+    // Something went wrong: say so, and show everything rather than leave anything hidden
+    console.error(err);
+    gsap.set('.reveal', { clearProps: 'all' });
     $$('.node').forEach(n => n.classList.remove('off'));
   }
 })();
