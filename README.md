@@ -1,29 +1,40 @@
 # Franz Nelle P. Buduan — personal website
 
 Free personal resume site hosted on GitHub Pages at **https://franznpb-prog.github.io/**.
-Single scrolling page, mobile-first, no build tools. Edit the files and push; the site updates in about a minute.
+Home page plus one page per project, mobile-first, no build tools. Edit the files and push; the site updates in about a minute.
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `index.html` | All page content (About, Experience, Skills, Certifications, Resume, Contact) |
+| `index.html` | Home page (opening, projects, About, Experience, Skills, Licenses, Contact) |
+| `projects/<name>/index.html` | One case study per project. Remove every orange DRAFT note before publishing |
 | `style.css` | Colors and layout. Gold is `--gold` at the top (Pantone 7407 C, #CBA052) |
+| `assets/js/main.js` | Motion: circuit background, opening scene, scroll reveals |
+| `assets/js/gsap.min.js`, `ScrollTrigger.min.js` | GSAP animation library (free), stored with the site so nothing extra is needed |
 | `assets/Franz_Buduan_Resume.pdf` | The downloadable resume. Replace with a newer PDF using the same file name |
 | `assets/og-image.png` | Preview image shown when the link is shared on Facebook, Messenger, LinkedIn, Viber |
 | `assets/qr-code.png` | QR code that opens the site |
 | `assets/favicon.svg` | Browser tab icon |
 | `sitemap.xml`, `robots.txt` | Help Google find the page |
-| `PROMPT.md` | Copy-paste prompt for asking Claude to update the site later |
-| `PROMPT-REDESIGN.md` | The gold-and-black redesign prompt, to recreate or adjust this look |
 
 ## 1. Publish on GitHub Pages (free)
 
 1. Sign up at https://github.com (free). Your username becomes your address: `franznpb-prog.github.io`.
 2. Click **+ → New repository**. Name it exactly `franznpb-prog.github.io` (your username, all lowercase). Set it to **Public**. Create it.
-3. Click **Add file → Upload files**, drag in everything from this folder (including the `assets` folder), then **Commit changes**.
+3. Click **Add file → Upload files**, drag in everything from this folder (including the `assets` folder and its `js` folder inside), then **Commit changes**.
 4. Go to **Settings → Pages**. Under *Build and deployment* choose **Deploy from a branch**, branch **main**, folder **/ (root)**, then Save.
 5. Wait 1–2 minutes and open `https://franznpb-prog.github.io/`.
+
+### Updating the site later
+1. Open the repo → **Add file → Upload files**.
+2. Drag in only the files you changed, keeping the same folders (for example `assets/js/main.js` goes inside `assets` → `js`). Files with the same name are replaced.
+3. **Commit changes**, then watch the **Actions** tab: a green check means it's live (about 1 minute).
+4. If you changed `style.css` or `main.js`, also raise the number in `index.html` (`style.css?v=3` → `?v=4`, `main.js?v=3` → `?v=4`) and upload `index.html` too, so browsers don't keep an old copy.
+5. On your own browser, press **Ctrl + Shift + R** to see the new version.
+
+### HTTPS check
+**Settings → Pages** → tick **Enforce HTTPS** (it's on by default for `github.io`). Open `http://franznpb-prog.github.io/` and make sure it jumps to `https://` with a padlock.
 
 ## 2. Get found on Google (free)
 
@@ -64,3 +75,15 @@ Tips:
 3. Tap **Write**, then hold the card flat against the back of your phone (top area on iPhone) until it says success.
 4. Test it: lock and unlock your phone, tap the card, and the site should open.
 5. Optional: **Other → Lock tag** makes it permanent so nobody can overwrite it. Only do this after testing, because it can't be undone.
+
+## 6. Maintenance checklist
+
+| When | What to do |
+|---|---|
+| New job, skill or certificate | Edit the matching section in `index.html`. If your title changes, also update `<title>`, the meta description, the `og:` tags and the JSON-LD. |
+| New resume | Save it as `assets/Franz_Buduan_Resume.pdf` (same name) and upload. Remove your phone number first |
+| New profile link | Add it to the links in the Contact section and to the `"sameAs"` list in the JSON-LD |
+| Any change | Update `<lastmod>` in `sitemap.xml` to today's date (YYYY-MM-DD) |
+| After every upload | Open the site on your phone, tap Download Resume, and check the menu |
+| Every 3 months | Run https://pagespeed.web.dev/ on your site (aim for 90+ on mobile), send yourself a test message through the contact form, and check Search Console for errors |
+| Once a year | Check your links still work (LinkedIn, GitHub, Blogger) and that your QR code and NFC card still open the site |
